@@ -1,0 +1,432 @@
+:root {
+    --transition-speed: 0.3s;
+    --font-family: 'Outfit', sans-serif;
+    --dark-bg: #121212;
+    --light-bg: #FFFFFF;
+    --accent-red: #FF4D4D;
+    /* From the image, the gradient background of the page looks grayish/blueish */
+    --page-gradient: radial-gradient(circle at top right, #c5ccd4 0%, #7c889a 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 20vh;
+    min-height: 100vh;
+    background: var(--page-gradient);
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 900px;
+    padding: 2rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-bar {
+    opacity: 1; /* Ensure navbar stays visible */
+    animation: fadeInUp 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+#nav-dark {
+    animation-delay: 0.2s;
+}
+
+#nav-light {
+    animation-delay: 0.4s;
+}
+
+/* Base Nav Styles */
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    border-radius: 60px; /* Pill shape */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.nav-bar:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Logo Styling */
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.logo-inner {
+    font-size: 26px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+/* Nav Link Container */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* Nav Link Styling */
+.nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: -0.2px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+    opacity: 0.8;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+/* CTA Button/Email Pill */
+.cta-button {
+    padding: 14px 40px; /* Wider button as seen in image */
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    min-width: 250px;
+}
+
+/* Dark Theme (Top in Image) */
+.nav-bar.dark {
+    background-color: #0d0d0d;
+}
+
+.nav-bar.dark .nav-links a {
+    color: #FFFFFF;
+    opacity: 0.9;
+}
+
+.nav-bar.dark .cta-button {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.nav-bar.dark .cta-button:hover {
+    background: #fdfdfd;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* Light Theme (Bottom in Image) */
+.nav-bar.light {
+    background-color: #FFFFFF;
+}
+
+.nav-bar.light .logo {
+    background-color: #000000; /* Contrast against white nav */
+    color: #FFFFFF;
+}
+
+.nav-bar.light .nav-links a {
+    color: #000000;
+    opacity: 0.8;
+}
+
+.nav-bar.light .cta-button {
+    /* Gradient like the image: very dark top, slightly lighter bottom */
+    background: linear-gradient(135deg, #151515 0%, #000000 100%);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-bar.light .cta-button:hover {
+    background: #000000;
+    transform: scale(1.02);
+}
+
+/* Feedback State */
+.cta-button.copied {
+    background: #4CAF50 !important;
+    color: white !important;
+    transform: scale(0.98);
+}
+
+
+/* ─── Fighters (fixed-position, roam the screen) ───────────────────────── */
+.fighter {
+    position: fixed;
+    width: 55px;
+    height: 65px;
+    pointer-events: none;
+    z-index: 500;
+}
+
+/* Transitions for different movement phases */
+.fighter-move {
+    transition: left 0.6s cubic-bezier(0.25,0.46,0.45,0.94),
+                top  0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.fighter-charge {
+    transition: left 0.35s cubic-bezier(0.8,0,0.2,1),
+                top  0.35s cubic-bezier(0.8,0,0.2,1);
+}
+
+.fighter-rebound {
+    transition: left 0.5s cubic-bezier(0.2,0.8,0.2,1),
+                top 0.5s cubic-bezier(0.2,0.8,0.2,1);
+}
+
+/* Idle swaying */
+.fighter-idle {
+    animation: fighterSway 2.5s ease-in-out infinite;
+}
+
+@keyframes fighterSway {
+    0%   { transform: rotate(-4deg) translateY(0); }
+    40%  { transform: rotate(5deg)  translateY(-3px); }
+    100% { transform: rotate(-4deg) translateY(0); }
+}
+
+/* Clashing and shaking */
+.fighter-clash {
+    animation: clashShake 0.12s ease-in-out 3 !important;
+}
+
+@keyframes clashShake {
+    0%,100% { transform: translateX(0)   scale(1); }
+    50%     { transform: translateX(-6px) scale(1.1); }
+}
+
+/* Backflips after clash (left fighter flips left, right fighter flips right) */
+.fighter-backflip-l {
+    animation: backflipLeft 0.5s cubic-bezier(0.2,0.8,0.2,1) forwards !important;
+}
+
+.fighter-backflip-r {
+    animation: backflipRight 0.5s cubic-bezier(0.2,0.8,0.2,1) forwards !important;
+}
+
+@keyframes backflipLeft {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(-180deg) scale(1.1); }
+    100% { transform: rotate(-360deg) scale(1); }
+}
+
+@keyframes backflipRight {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); } 
+}
+
+/* ─── Clash Spark ────────────────────────────────────────────────────────── */
+.clash-spark {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    pointer-events: none;
+    z-index: 4000;
+    animation: sparkExplode 0.5s ease-out forwards;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes sparkExplode {
+    0%   { opacity: 1;   transform: translate(-50%,-50%) scale(0.2) rotate(0deg); }
+    50%  { opacity: 0.9; transform: translate(-50%,-50%) scale(1.3) rotate(20deg); }
+    100% { opacity: 0;   transform: translate(-50%,-50%) scale(2)   rotate(40deg); }
+}
+
+/* ─── Click Drop Attacker ─────────────────────────────────────────────────── */
+.drop-attacker {
+    position: fixed;
+    width: 50px;
+    height: 60px;
+    pointer-events: none;
+    z-index: 3000;
+}
+
+/* Arm attack animation — applied after landing */
+.do-attack {
+    animation: bodyTwist var(--atk-dur, 0.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.do-attack .arm-front {
+    transform-box: fill-box;
+    transform-origin: 18px 20px;
+}
+.do-attack .arm-back {
+    transform-box: fill-box;
+    transform-origin: 18px 20px;
+}
+
+/* ── EASY: single slow slash ── */
+.combo-easy .arm-front { animation: slashEasy var(--atk-dur, 0.9s) ease forwards; }
+.combo-easy .arm-back  { animation: recoilEasy var(--atk-dur, 0.9s) ease forwards; }
+
+@keyframes slashEasy {
+    0%   { transform: rotate(0deg); }
+    30%  { transform: rotate(-30deg); }
+    70%  { transform: rotate(50deg); }
+    100% { transform: rotate(40deg); }
+}
+@keyframes recoilEasy {
+    0%   { transform: rotate(0deg); }
+    30%  { transform: rotate(15deg); }
+    70%  { transform: rotate(-30deg); }
+    100% { transform: rotate(-25deg); }
+}
+
+/* ── MEDIUM: double slash ── */
+.combo-medium .arm-front { animation: slashMedium var(--atk-dur, 0.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+.combo-medium .arm-back  { animation: recoilMedium var(--atk-dur, 0.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+
+@keyframes slashMedium {
+    0%   { transform: rotate(0deg); }
+    10%  { transform: rotate(-40deg); }
+    35%  { transform: rotate(65deg); }
+    50%  { transform: rotate(-25deg); }
+    75%  { transform: rotate(60deg); }
+    100% { transform: rotate(45deg); }
+}
+@keyframes recoilMedium {
+    0%   { transform: rotate(0deg); }
+    10%  { transform: rotate(25deg); }
+    35%  { transform: rotate(-40deg); }
+    50%  { transform: rotate(18deg); }
+    75%  { transform: rotate(-38deg); }
+    100% { transform: rotate(-30deg); }
+}
+
+/* ── HARD: triple fast slash ── */
+.combo-hard .arm-front { animation: slashHard var(--atk-dur, 0.65s) cubic-bezier(0.15, 0.6, 0.4, 1) forwards; }
+.combo-hard .arm-back  { animation: recoilHard var(--atk-dur, 0.65s) cubic-bezier(0.15, 0.6, 0.4, 1) forwards; }
+
+@keyframes slashHard {
+    0%   { transform: rotate(0deg); }
+    8%   { transform: rotate(-50deg); }
+    25%  { transform: rotate(75deg); }
+    38%  { transform: rotate(-35deg); }
+    55%  { transform: rotate(70deg); }
+    68%  { transform: rotate(-30deg); }
+    85%  { transform: rotate(65deg); }
+    100% { transform: rotate(50deg); }
+}
+@keyframes recoilHard {
+    0%   { transform: rotate(0deg); }
+    8%   { transform: rotate(30deg); }
+    25%  { transform: rotate(-50deg); }
+    38%  { transform: rotate(22deg); }
+    55%  { transform: rotate(-45deg); }
+    68%  { transform: rotate(20deg); }
+    85%  { transform: rotate(-42deg); }
+    100% { transform: rotate(-35deg); }
+}
+
+/* ── ULTRA: berserk multi-slash + body shake ── */
+.combo-ultra { animation: bodyBerserk var(--atk-dur, 0.5s) linear forwards !important; }
+.combo-ultra .arm-front { animation: slashUltra var(--atk-dur, 0.5s) linear forwards; }
+.combo-ultra .arm-back  { animation: recoilUltra var(--atk-dur, 0.5s) linear forwards; }
+
+@keyframes bodyBerserk {
+    0%   { transform: scale(1)    skewX(0deg)   translateY(0px); }
+    10%  { transform: scale(1.15) skewX(-10deg) translateY(-6px); }
+    25%  { transform: scale(0.9)  skewX(14deg)  translateY(3px); }
+    40%  { transform: scale(1.1)  skewX(-8deg)  translateY(-4px); }
+    55%  { transform: scale(0.88) skewX(12deg)  translateY(2px); }
+    70%  { transform: scale(1.08) skewX(-6deg)  translateY(-2px); }
+    85%  { transform: scale(1)    skewX(4deg)   translateY(1px); }
+    100% { transform: scale(1)    skewX(0deg)   translateY(0px); }
+}
+@keyframes slashUltra {
+    0%   { transform: rotate(0deg); }
+    8%   { transform: rotate(-55deg); }
+    20%  { transform: rotate(80deg); }
+    32%  { transform: rotate(-40deg); }
+    45%  { transform: rotate(75deg); }
+    57%  { transform: rotate(-38deg); }
+    70%  { transform: rotate(78deg); }
+    82%  { transform: rotate(-35deg); }
+    92%  { transform: rotate(70deg); }
+    100% { transform: rotate(55deg); }
+}
+@keyframes recoilUltra {
+    0%   { transform: rotate(0deg); }
+    8%   { transform: rotate(35deg); }
+    20%  { transform: rotate(-55deg); }
+    32%  { transform: rotate(28deg); }
+    45%  { transform: rotate(-50deg); }
+    57%  { transform: rotate(26deg); }
+    70%  { transform: rotate(-48deg); }
+    82%  { transform: rotate(24deg); }
+    92%  { transform: rotate(-45deg); }
+    100% { transform: rotate(-38deg); }
+}
+
+/* Whole body twist (base) */
+@keyframes bodyTwist {
+    0%   { transform: scale(1)   skewX(0deg)   translateY(0px); }
+    15%  { transform: scale(1.1) skewX(-8deg)  translateY(-5px); }
+    40%  { transform: scale(0.9) skewX(12deg)  translateY(2px); }
+    60%  { transform: scale(1.05) skewX(-4deg) translateY(-2px); }
+    80%  { transform: scale(1)   skewX(6deg)   translateY(1px); }
+    100% { transform: scale(1)   skewX(0deg)   translateY(0px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .fighter   { display: none; }
+}
